@@ -14,7 +14,7 @@
 <meta property="og:image" content="https://chefmorris.com/photos/og.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Three photographs by Chef Jason Morris: plating in the kitchen, a split pomegranate, and grilling over the coals.">
+<meta property="og:image:alt" content="Chef Jason Morris working the pass in a busy kitchen, black and white.">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#E7CEC5">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
@@ -251,26 +251,7 @@
     <div class="opening" id="top">
       <section class="open-hero" aria-label="Photograph">
         <div class="pin">
-          <figure class="hero-ph"><img id="jm-hero" alt="" fetchpriority="high"><noscript><img src="photos/jm-pomegranate.webp" alt="A split pomegranate, close up, its red seeds glistening." style="object-position: 50% 45%"></noscript></figure>
-          <script>
-            /* The opening photo changes on every visit, never the same twice in a row */
-            (function () {
-              var P = {
-                pom: ["photos/jm-pomegranate.webp", "50% 45%", "A split pomegranate, close up, its red seeds glistening."],
-                grill: ["photos/jm-grill.webp", "50% 50%", "Grilling in a wire basket over the coals."],
-                drinks: ["photos/jm-drinks.webp", "50% 45%", "Two tumblers with citrus wheels in warm, low light."]
-              };
-              var pool = ["pom", "grill", "drinks"], last = null;
-              try { last = window.localStorage.getItem("jm-opening"); } catch (e) {}
-              var choices = pool.filter(function (k) { return k !== last; });
-              var k = choices[Math.floor(Math.random() * choices.length)] || "pom";
-              try { window.localStorage.setItem("jm-opening", k); } catch (e) {}
-              var img = document.getElementById("jm-hero");
-              img.style.objectPosition = P[k][1];
-              img.alt = P[k][2];
-              img.src = P[k][0];
-            })();
-          </script>
+          <figure class="hero-ph"><img src="photos/jm-pass.webp" alt="Chef Jason Morris working the pass in a busy kitchen, black and white." style="object-position: 50% 42%" fetchpriority="high"></figure>
         </div>
       </section>
 
