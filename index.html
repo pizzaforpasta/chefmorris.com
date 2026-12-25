@@ -113,7 +113,11 @@
   .jm .topbar { position: sticky; top: 0; z-index: 40; height: var(--navh); background: var(--o-bg); color: var(--o-ink); transition: background 0.35s, color 0.35s, box-shadow 0.35s; }
   .jm[data-past="1"] .topbar { background: var(--paper); color: var(--esp); box-shadow: 0 1px 0 var(--line); }
   .jm .tb-in { height: 100%; display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); align-items: center; gap: 16px; padding: 0 var(--m); }
-  .jm .tb-brand { justify-self: start; font-family: var(--didone); font-weight: 500; font-size: 19px; line-height: 1; letter-spacing: 0.22em; text-transform: uppercase; white-space: nowrap; }
+  .jm .tb-brand { position: relative; justify-self: start; display: flex; align-items: center; height: 28px; min-width: 170px; }
+  .jm .nb-full, .jm .nb-mark { transition: opacity 0.35s; }
+  .jm .nb-mark { position: absolute; left: 0; top: 50%; transform: translateY(-50%); font-family: var(--didone); font-weight: 500; font-size: 19px; line-height: 1; letter-spacing: 0.22em; text-transform: uppercase; white-space: nowrap; opacity: 0; }
+  .jm[data-scrolled="1"] .nb-full { opacity: 0; }
+  .jm[data-scrolled="1"] .nb-mark { opacity: 1; }
   .jm .tb-links { display: flex; gap: 30px; }
   .jm .tb-links a:hover { text-decoration: underline; text-underline-offset: 4px; }
   .jm .tb-end { justify-self: end; display: flex; align-items: center; gap: 18px; }
@@ -128,15 +132,15 @@
   .jm .opening { background: var(--o-bg); color: var(--o-text); }
   .jm .opening .spec li { border-top-color: var(--o-line); }
   .jm .opening .spec li > :last-child { color: var(--o-val); }
-  .jm .name { display: grid; grid-template-columns: 5fr 6fr; column-gap: 0.55em; padding: 28px var(--m) 0; font-family: var(--didone); font-weight: 500; font-size: clamp(54px, 9.4cqw, 150px); line-height: 0.82; color: var(--o-ink); }
+  .jm .name { display: grid; grid-template-columns: 5fr 6fr; column-gap: 0.55em; padding: 10px var(--m) 0; font-family: var(--didone); font-weight: 500; font-size: clamp(54px, 9.4cqw, 150px); line-height: 0.82; color: var(--o-ink); }
   .jm .name .w { display: flex; justify-content: space-between; }
   .jm .o-rule { height: 1px; margin: 26px var(--m) 0; background: var(--o-line); }
   .jm .intro { width: min(700px, calc(100% - 2 * var(--m))); margin: 0 auto; padding: 30px 0 104px; text-align: center; }
   .jm .intro .cap { font-size: clamp(19px, 1.7cqw, 24px); line-height: 1.35; color: var(--o-ink); margin-bottom: 26px; }
   .jm .acts { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin-top: 28px; color: var(--o-ink); }
 
-  /* The opening photo comes first: changes each visit, starts as a large plate and grows a little as you scroll */
-  .jm .open-hero { position: relative; height: min(150vh, 1400px); --h1: min(calc(100vh - var(--navh) - 72px), 860px); --w1: calc(var(--h1) * 0.8); --h0: calc(var(--h1) * 0.74); --w0: calc(var(--h0) * 0.8); }
+  /* The opening photo: under the name banner, pinned while it grows */
+  .jm .open-hero { position: relative; height: min(180vh, 1700px); --w0: 200px; --h0: 250px; --h1: min(calc(100vh - var(--navh) - 72px), 860px); --w1: calc(var(--h1) * 0.8); }
   .jm .pin { position: sticky; top: var(--navh); height: min(calc(100vh - var(--navh)), 940px); display: flex; align-items: center; justify-content: center; }
   .jm .hero-ph { position: relative; overflow: hidden; background: rgba(43, 32, 27, 0.08); width: calc(var(--w0) + (var(--w1) - var(--w0)) * var(--g, 1)); height: calc(var(--h0) + (var(--h1) - var(--h0)) * var(--g, 1)); }
   .jm[data-static="1"] .open-hero { height: auto; padding-bottom: 8px; }
@@ -189,20 +193,21 @@
     .jm { --navh: 56px; font-size: 17px; }
     .jm .tb-in { grid-template-columns: minmax(0, 1fr) auto; }
     .jm .tb-links { display: none; }
-    .jm .tb-brand { font-size: 14px; letter-spacing: 0.1em; }
+    .jm .tb-brand { min-width: 0; }
+    .jm .nb-mark { font-size: 14px; letter-spacing: 0.1em; }
     .jm .tb-ig { display: inline-flex; align-items: center; min-height: 44px; padding: 0 12px; }
     .jm .tb-end { gap: 8px; }
     .jm .tb-menu { display: inline-flex; align-items: center; min-height: 44px; font-family: var(--mono); font-size: 12px; line-height: 1; letter-spacing: 0.06em; text-transform: uppercase; color: inherit; background: transparent; border: 1px solid currentColor; border-radius: 0; padding: 0 12px; cursor: pointer; }
     .jm[data-menu="open"] .menu { display: block; position: absolute; left: 0; right: 0; top: 100%; height: calc(100vh - var(--navh)); overflow: auto; background: inherit; color: inherit; padding: 24px var(--m) 40px; border-top: 1px solid var(--o-line); }
     .jm .menu a.big { display: block; font-family: var(--didone); font-size: 42px; line-height: 1.15; padding: 12px 0; border-bottom: 1px solid var(--o-line); }
-    .jm .name { grid-template-columns: minmax(0, 1fr); row-gap: 4px; font-size: 16cqw; padding-top: 20px; }
+    .jm .name { grid-template-columns: minmax(0, 1fr); row-gap: 4px; font-size: 16cqw; padding-top: 14px; }
     .jm .o-rule { margin-top: 20px; }
     .jm .intro { padding-top: 24px; padding-bottom: 72px; }
     .jm .intro .cap { font-size: 19px; }
     .jm .spec li { grid-template-columns: 34px 78px minmax(0, 1fr); font-size: 11px; }
     .jm .acts .act { flex: 1 1 100%; text-align: center; }
-    .jm .open-hero { --w0: 84cqw; --h0: 105cqw; --w1: 100cqw; --h1: min(calc(100vh - var(--navh)), 900px); }
-    .jm[data-static="1"] .pin { padding-top: 0; }
+    .jm .open-hero { --w0: 46cqw; --h0: 57cqw; --w1: 100cqw; --h1: min(calc(100vh - var(--navh)), 900px); }
+    .jm[data-static="1"] .pin { padding-top: 28px; }
     .jm .sec { padding-top: 80px; }
     .jm .rows li { grid-template-columns: minmax(0, 1fr); row-gap: 4px; }
     .jm .mtl { margin-top: 80px; padding: 80px var(--m) 88px; }
@@ -215,7 +220,7 @@
   @media (prefers-reduced-motion: reduce) {
     html { scroll-behavior: auto; }
     .jm[data-js="1"] [data-reveal] { opacity: 1; transform: none; transition: none; }
-    .jm .topbar, .jm .act { transition: none; }
+    .jm .topbar, .jm .nb-full, .jm .nb-mark, .jm .act { transition: none; }
   }
 </style>
 </head>
@@ -227,7 +232,10 @@
 
     <header class="topbar">
       <div class="tb-in">
-        <a class="tb-brand" href="#top" aria-label="Jason Morris, back to top">Jason Morris</a>
+        <a class="tb-brand" href="#top" aria-label="Jason Morris, back to top">
+          <span class="nb-full lab">Chef · Red Sea</span>
+          <span class="nb-mark" aria-hidden="true">Jason Morris</span>
+        </a>
         <nav class="tb-links lab" aria-label="Main">
           <a href="#shebara">Shebara</a>
           <a href="#journey">Journey</a>
@@ -249,17 +257,17 @@
 
     <main id="main">
     <div class="opening" id="top">
-      <section class="open-hero" aria-label="Photograph">
-        <div class="pin">
-          <figure class="hero-ph"><img src="photos/jm-pass.webp" alt="Chef Jason Morris working the pass in a busy kitchen, black and white." style="object-position: 50% 42%" fetchpriority="high"></figure>
-        </div>
-      </section>
-
       <div class="name" aria-hidden="true">
         <span class="w"><span>J</span><span>A</span><span>S</span><span>O</span><span>N</span></span>
         <span class="w"><span>M</span><span>O</span><span>R</span><span>R</span><span>I</span><span>S</span></span>
       </div>
       <div class="o-rule"></div>
+
+      <section class="open-hero" aria-label="Photograph">
+        <div class="pin">
+          <figure class="hero-ph"><img src="photos/jm-pass.webp" alt="Chef Jason Morris working the pass in a busy kitchen, black and white." style="object-position: 50% 42%" fetchpriority="high"></figure>
+        </div>
+      </section>
 
       <div class="intro">
         <p class="cap">Chef and culinary director — from Montréal, now on the Red Sea.</p>
@@ -375,6 +383,8 @@
         }
         hero.style.setProperty("--g", g.toFixed(3));
       }
+      var nm = root.querySelector(".opening .name");
+      root.setAttribute("data-scrolled", nm && nm.getBoundingClientRect().bottom < nh ? "1" : "0");
       root.setAttribute("data-past", opening && opening.getBoundingClientRect().bottom < nh + 12 ? "1" : "0");
       root.querySelectorAll("[data-reveal]:not([data-in])").forEach(function (el) {
         var b = el.getBoundingClientRect();
