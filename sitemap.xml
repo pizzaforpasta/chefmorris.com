@@ -1,4 +1,15 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://chefmorris.com/</loc></url>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
+  <url>
+    <loc>https://chefmorris.com/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://chefmorris.com/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://chefmorris.com/fr/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://chefmorris.com/"/>
+  </url>
+  <url>
+    <loc>https://chefmorris.com/fr/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://chefmorris.com/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://chefmorris.com/fr/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://chefmorris.com/"/>
+  </url>
 </urlset>
